@@ -4,4 +4,16 @@ const getPlayerByName = async (long_name) => {
     return await playerProvider.getPlayersByLongName(long_name);
 };
 
-module.exports = {getPlayerByName};
+const getPlayerByClubName = async (club_name) => {
+    return await playerProvider.getPlayerByClubName(club_name);
+};
+
+const getPlayerByPosition = async (player_position) => {
+    return await playerProvider.getPlayerByPosition(player_position);
+};
+
+const getPlayerByFifaVersion = async (fifa_version) => {
+    return await playerProvider.getPlayerByFifaVersion(fifa_version);
+};
+
+module.exports = {getPlayerByName , getPlayerByClubName , getPlayerByPosition , getPlayerByFifaVersion};
