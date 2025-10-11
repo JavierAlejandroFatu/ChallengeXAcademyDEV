@@ -32,11 +32,20 @@ const getPlayerByPosition = async (player_position) => {
 
 const getPlayerByFifaVersion = async (fifa_version) => {
     try {
-        const BuscarPlayersFifaVersion = await Player.findAll({where: {fifa_version}})
+        const BuscarPlayersFifaVersion = await Player.findAll({where: {fifa_version}});
         return BuscarPlayersFifaVersion;
     } catch (error) {
         throw error;
     }
 };
 
-module.exports = {getPlayersByLongName, getPlayerByClubName, getPlayerByPosition, getPlayerByFifaVersion};
+const getPlayerById = async (id) => {
+    try {
+        const BuscarPlayerId = await Player.findByPk(id);
+        return BuscarPlayerId;
+    } catch (error) {
+        throw error;
+    }
+};
+
+module.exports = {getPlayerById, getPlayersByLongName, getPlayerByClubName, getPlayerByPosition, getPlayerByFifaVersion};

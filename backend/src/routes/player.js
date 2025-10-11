@@ -4,7 +4,7 @@ const {playerService} = require('../services');
 
 router.get('/', async (req, res) => {
     try {
-        const { long_name , club_name , player_positions , fifa_version } = req.query
+        const { long_name , club_name , player_positions , fifa_version } = req.query;
 
         if (long_name) {
             const player = await playerService.getPlayerByName(long_name);
@@ -29,6 +29,16 @@ router.get('/', async (req, res) => {
     }
 });
 
+router.get('/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const playerId = await playerService.getPlayerById(id);
+        if(!playerId) return res.status(404).json({ message: 'Jugador no encontrado' });
+        res.status(201).json(playerId);       
+    } catch (error) {
+        res.status(500).json({message: error.message});
+    }
+});
 
 module.exports = router;
 
