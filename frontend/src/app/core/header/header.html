@@ -1,13 +1,8 @@
 <header>
-    <div class="logo">
-        <i class="material-symbols-outlined">home</i>Home
+    <div class="logo" routerLink="/" style="cursor: pointer;">
+        <i class="material-symbols-outlined">home</i>
+        <span>Home</span>
     </div>
-    <nav class="menu">
-        <ul>
-            <li>Jugadores</li>
-            <li>Estadisticas</li>
-            <li>Crear Jugador</li>
-        </ul>
-    </nav>
+    <app-header-menu [menuItems]="menuItems"></app-header-menu>
     <button type="button" class="outline-button">Sign up</button>
 </header>
