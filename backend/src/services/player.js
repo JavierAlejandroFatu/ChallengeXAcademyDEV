@@ -17,7 +17,11 @@ const getPlayerByFifaVersion = async (fifa_version) => {
 };
 
 const getPlayerById = async (id) => {
-    return await playerProvider.getPlayerById(id)
+    return await playerProvider.getPlayerById(id);
 };
 
-module.exports = {getPlayerById, getPlayerByName , getPlayerByClubName , getPlayerByPosition , getPlayerByFifaVersion};
+const updatePlayer = async (id , player) => {
+    return await playerProvider.updatePlayer(id , player);
+};
+
+module.exports = {getPlayerByName , getPlayerByClubName , getPlayerByPosition , getPlayerByFifaVersion , getPlayerById , updatePlayer};

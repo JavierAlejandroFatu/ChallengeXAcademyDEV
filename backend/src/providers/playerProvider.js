@@ -1,3 +1,4 @@
+const {Op} = require("sequelize")
 const {Player} = require('../models');
 
 const getPlayersByLongName = async (long_name) => {
@@ -32,7 +33,7 @@ const getPlayerByPosition = async (player_position) => {
 
 const getPlayerByFifaVersion = async (fifa_version) => {
     try {
-        const BuscarPlayersFifaVersion = await Player.findAll({where: {fifa_version}});
+        const BuscarPlayersFifaVersion = await Player.findAll({where: {[Op.or]:fifa_version}});
         return BuscarPlayersFifaVersion;
     } catch (error) {
         throw error;
@@ -48,4 +49,24 @@ const getPlayerById = async (id) => {
     }
 };
 
-module.exports = {getPlayerById, getPlayersByLongName, getPlayerByClubName, getPlayerByPosition, getPlayerByFifaVersion};
+const updatePlayer = async (playerId, player) => {
+    try {
+        const [numRowsUpdated] = await Player.update(player, {
+            where:{id:playerId}, 
+            returning: true
+        });
+        console.log(`Se actualizaron ${numRowsUpdated} filas en la base de datos`);
+        return Player.findByPk(playerId);
+    } catch (error) {
+        throw error;
+    }
+};
+
+module.exports = {
+    getPlayerById, 
+    getPlayersByLongName, 
+    getPlayerByClubName, 
+    getPlayerByPosition,
+    getPlayerByFifaVersion,
+    updatePlayer
+};
