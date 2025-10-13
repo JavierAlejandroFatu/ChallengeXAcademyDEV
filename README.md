@@ -15,6 +15,7 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 
 ## Decisiones técnicas y funcionales
 
+### Backend
 - Se configuró la base de datos **MySQL** y la conexión mediante Sequelize.  
 - Se creó el endpoint `/players` con los filtros:
   - `long_name`
@@ -24,4 +25,21 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 - Se definió el modelo `Player` con los campos más relevantes del dataset.  
 - Se manejan las consultas con Sequelize y se devuelven los resultados en formato JSON.   
 
+#### Endpoints disponibles
+
+| Método | Ruta | Descripción |
+|:-------|:------|:-------------|
+| **GET** | `/players?queryParams` | Devuelve un listado de jugadores con posibilidad de filtrar por `long_name`, `club_name`, `player_positions` o `fifa_version`. |
+| **GET** | `/players/:id` | Devuelve los datos de un jugador específico por su ID, incluyendo sus estadísticas y skills. |
+| **PUT** | `/players/:id` | Permite editar la información de un jugador (nombre, posición, club, nacionalidad y skills). |
+
+---
+
+### Frontend
+- Se creó una **Landing Page** con un diseño simple y funcional, que introduce la aplicación y permite iniciar sesión.  
+- Se implementó un **header** con navegación principal:
+  - `[Home]`: botón que redirige a la página principal (Landing Page).  
+  - `[Jugadores]`: redirige al listado `/players`.  
+  - `[Estadísticas]`: redirige a `/stats` (módulo planificado para visualización de datos).  
+  - `[Crear jugador]`: redirige a `/create-player`.  
 ---
