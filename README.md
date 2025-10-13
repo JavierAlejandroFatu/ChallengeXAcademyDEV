@@ -38,8 +38,8 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 ### Frontend
 - Se creó una **Landing Page** con un diseño simple y funcional, que introduce la aplicación y permite iniciar sesión.  
 - Se implementó un **header** con navegación principal:
-  - `[Home]`: botón que redirigirá a la página principal (Landing Page).  
-  - `[Jugadores]`: opción planificada para el listado `/players`.  
-  - `[Estadísticas]`: opción planificada para `/stats` (visualización de datos y gráficos).  
+  - `[Home]`: botón que redirige a la página principal (Landing Page).  
+  - `[Jugadores]`: redirige al listado `/players`.  
+  - `[Estadísticas]`: redirige a `/stats` (módulo planificado para visualización de datos).  
   - `[Crear jugador]`: opción planificada para `/create-player`.
 ---
