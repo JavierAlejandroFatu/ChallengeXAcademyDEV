@@ -40,6 +40,15 @@ const getPlayerByFifaVersion = async (fifa_version) => {
     }
 };
 
+const getFirstPlayers = async () => {
+    try {
+        const BuscarPlayers = await Player.findAll({limit: 10});
+        return BuscarPlayers;
+    } catch (error) {
+        
+    }
+};
+
 const getPlayerById = async (id) => {
     try {
         const BuscarPlayerId = await Player.findByPk(id);
@@ -68,5 +77,6 @@ module.exports = {
     getPlayerByClubName, 
     getPlayerByPosition,
     getPlayerByFifaVersion,
-    updatePlayer
+    updatePlayer,
+    getFirstPlayers
 };

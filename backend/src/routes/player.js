@@ -1,26 +1,38 @@
 const express = require('express');
+const axios = require('axios');
 const router = express.Router();
 const {playerService} = require('../services');
+
+router.get('/proxy-image', async (req, res) => {
+  const url = req.query.url;
+  if (!url) return res.status(400).send('Falta parámetro url');
+
+  try {
+    const response = await axios.get(url, { responseType: 'arraybuffer' });
+    res.set('Content-Type', 'image/png'); 
+    res.send(response.data);
+  } catch (err) {
+    console.error('Error al obtener imagen:', err.message);
+    res.status(500).send('Error al obtener imagen');
+  }
+});
 
 router.get('/', async (req, res) => {
     try {
         const { long_name , club_name , player_positions , fifa_version } = req.query;
 
+        let players = [];
+
         if (long_name) {
-            const player = await playerService.getPlayerByName(long_name);
-            res.status(200).json(player);
-        }
-        if (player_positions) {
-            const playerPosition = await playerService.getPlayerByPosition(player_positions);
-            res.status(200).json(playerPosition);
-        }
-        if (club_name) {
-            const playerClub = await playerService.getPlayerByClubName(club_name);
-            res.status(200).json(playerClub);
-        }
-        if(fifa_version){
-            const playerFifaVersion = await playerService.getPlayerByFifaVersion(fifa_version);
-            res.status(200).json(playerFifaVersion);
+        players = await playerService.getPlayerByName(long_name);
+        } else if (player_positions) {
+        players = await playerService.getPlayerByPosition(player_positions);
+        } else if (club_name) {
+        players = await playerService.getPlayerByClubName(club_name);
+        } else if (fifa_version) {
+        players = await playerService.getPlayerByFifaVersion(fifa_version);
+        } else {
+        players = await playerService.getFirstPlayers();
         }
 
     } catch (error) {
