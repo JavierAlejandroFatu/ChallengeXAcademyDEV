@@ -35,6 +35,8 @@ router.get('/', async (req, res) => {
         players = await playerService.getFirstPlayers();
         }
 
+        res.status(200).json(players);
+
     } catch (error) {
         console.log('Error in GET /players/:long_name:', error);
         res.status(500).json({mesage: error.message});
