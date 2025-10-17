@@ -1,1 +1,24 @@
-<p>players works!</p>
+<div class="filters" [formGroup]="filterForm">
+  <input type="text" placeholder="Nombre" formControlName="name">
+  <input type="text" placeholder="Club" formControlName="club">
+  <input type="text" placeholder="Posición" formControlName="position">
+  <button type="button" (click)="applyFilters()">Filtrar</button>
+  <button type="button" (click)="clearFilters()">Limpiar</button>
+</div>
+
+<div class="player-table">
+  <div class="player-row" *ngFor="let player of players">
+    <div class="player-photo">
+      <img [src]="'http://localhost:8080/players/proxy-image?url=' + player.player_face_url" 
+           alt="{{player.long_name}}">
+    </div>
+    <div class="player-info">
+      <h3>{{ player.long_name }}</h3>
+      <p><strong>Club:</strong> {{ player.club_name }}</p>
+      <p><strong>Nacionalidad:</strong> {{ player.nationality_name }}</p>
+      <p><strong>Posición:</strong> {{ player.player_positions }}</p>
+      <p><strong>Overall:</strong> {{ player.overall }} | <strong>Potencial:</strong> {{ player.potential }}</p>
+      <p><strong>Edad:</strong> {{ player.age }} | <strong>Altura:</strong> {{ player.height_cm }}cm | <strong>Peso:</strong> {{ player.weight_kg }}kg</p>
+    </div>
+  </div>
+</div>

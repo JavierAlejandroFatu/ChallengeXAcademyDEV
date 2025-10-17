@@ -1,11 +1,55 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { PlayersServices } from '../../core/services/players-services';
+import { PlayerModel } from '../../core/model/player-item.model';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-players',
-  imports: [],
+  standalone: true,
+  imports: [FormsModule, CommonModule, ReactiveFormsModule],
   templateUrl: './players.html',
-  styleUrl: './players.scss'
+  styleUrls: ['./players.scss']
 })
-export class Players {
+export class Players implements OnInit {
+  players: PlayerModel[] = [];
+  filterForm: FormGroup;
 
+  constructor(private fb: FormBuilder, private playerService: PlayersServices) {
+    this.filterForm = this.fb.group({
+      name: [''],
+      club: [''],
+      position: ['']
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadPlayers();
+  }
+
+  loadPlayers() {
+    const filters = this.filterForm.value;
+    console.log('Filtrando con:', filters);
+    this.playerService.getPlayers({
+      name: filters.name,
+      club: filters.club,
+      position: filters.position
+    }).subscribe({
+      next: (data) => {
+        console.log('Jugadores Recibidos:', data);
+        this.players = data;
+      },
+      error: (err) => console.error('Error al obtener jugadores:', err)
+    });
+  }
+
+  applyFilters() {
+    this.loadPlayers();
+  }
+
+  clearFilters() {
+    this.filterForm.reset();
+    this.loadPlayers();
+  }
 }

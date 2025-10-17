@@ -21,9 +21,9 @@ const getPlayerByClubName = async (club_name) => {
     }
 };
 
-const getPlayerByPosition = async (player_position) => {
+const getPlayerByPosition = async (player_positions) => {
     try {
-        const BuscarPlayerPosition = await Player.findAll({where: {player_position}});
+        const BuscarPlayerPosition = await Player.findAll({where: {player_positions}});
         return BuscarPlayerPosition;
     } catch (error) {
         console.log('Error in getPlayerByPosition:', error);

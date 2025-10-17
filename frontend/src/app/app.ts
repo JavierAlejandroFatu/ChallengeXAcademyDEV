@@ -3,15 +3,16 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './core/header/header'
 import { LandingPage } from './views/landing-page/landing-page';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  //imports: [RouterOutlet],
   standalone: true,
   imports: [
     RouterOutlet,
     CommonModule,
     Header,
+    FormsModule,
     LandingPage
   ],
   templateUrl: './app.html',
