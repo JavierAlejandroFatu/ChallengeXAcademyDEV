@@ -1,7 +1,9 @@
 const express = require('express');
 const axios = require('axios');
 const router = express.Router();
-const {playerService} = require('../services');
+const playerService = require('../services/player');
+const authenticateToken = require('../middleware/userMiddleware');
+
 
 router.get('/proxy-image', async (req, res) => {
   const url = req.query.url;
@@ -17,7 +19,7 @@ router.get('/proxy-image', async (req, res) => {
   }
 });
 
-router.get('/', async (req, res) => {
+router.get('/', authenticateToken , async (req, res) => {
     try {
         const { long_name , club_name , player_positions , fifa_version } = req.query;
 
@@ -43,7 +45,7 @@ router.get('/', async (req, res) => {
     }
 });
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', authenticateToken ,async (req, res) => {
     try {
         const { id } = req.params;
         const playerId = await playerService.getPlayerById(id);
@@ -54,7 +56,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-router.put('/:id', async (req, res) => {
+router.put('/:id', authenticateToken ,async (req, res) => {
     const { id } = req.params;
     const {
         long_name,

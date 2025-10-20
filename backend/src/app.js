@@ -1,15 +1,19 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const {PlayerRouter} = require('./routes');
+const {PlayerRouter, UserRouter} = require('./routes');
 const {initializeDB} = require('./config/dbConfig');
-const cors = require('cors')
+const cors = require('cors');
+const passport = require('./config/passport');
 
 const PORT = 8080;
 const app = express();
 
 app.use(cors());
 app.use(bodyParser.json());
+app.use(passport.initialize())
+
 app.use('/players', PlayerRouter);
+app.use('/users', UserRouter);
 
 (async () => {
     try {

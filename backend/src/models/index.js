@@ -1,3 +1,4 @@
 const { Player } = require('./player');
+const { Users } = require('./users');
 
-module.exports = { Player };
+module.exports = { Player, Users };
