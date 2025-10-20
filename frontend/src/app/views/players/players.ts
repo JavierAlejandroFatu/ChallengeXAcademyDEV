@@ -25,6 +25,11 @@ export class Players implements OnInit {
   }
 
   ngOnInit(): void {
+    const token = localStorage.getItem('authToken');
+    if (!token){
+      alert('Debes iniciar sesión para ver los jugadores'); 
+      return;
+    }
     this.loadPlayers();
   }
 

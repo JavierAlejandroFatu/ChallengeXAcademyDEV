@@ -1,11 +1,17 @@
+<div class="outline-button">
+    <a routerLink="/sign-up" routerLinkActive="">Sign up</a>
+</div> 
+
+
 <section class="presentation">
     <span class="pre-title">Challenge XAcademy</span>
     <h1>Base de datos de jugadores FIFA</h1>
     <span class="post-title">Gestioná tus jugadores, analizá sus habilidades y más.</span>
-    <form class="subscribe-form">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="subscribe-form">
         <p class="secondary-p">Inicia Sesion</p>
-        <input placeholder="Email"/>
-        <input placeholder="Contraseña"/>
-        <button type="submit" class="login-button">Iniciar</button>
+        <input formControlName="username" placeholder="Nombre de Usuario"/>
+        <input formControlName="password" placeholder="Contraseña" type="password"/>
+        <button type="submit" class="login-button" [disabled]="loginForm.invalid">Iniciar</button>
     </form>
 </section>
+

@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PlayerModel } from '../model/player-item.model';
@@ -6,6 +6,7 @@ import { PlayerModel } from '../model/player-item.model';
 @Injectable({
   providedIn: 'root'
 })
+
 export class PlayersServices {
   apiUrl = 'http://localhost:8080/players'
   constructor(private httpClient: HttpClient) {}
@@ -18,6 +19,13 @@ export class PlayersServices {
       else if (filters.club) params = params.set('club_name', filters.club);
       else if (filters.position) params = params.set('player_positions', filters.position);
     }
-    return this.httpClient.get<PlayerModel[]>(this.apiUrl,{params});
+
+    const token = localStorage.getItem('authToken');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    return this.httpClient.get<PlayerModel[]>(this.apiUrl, { params, headers });
+
   }
 }

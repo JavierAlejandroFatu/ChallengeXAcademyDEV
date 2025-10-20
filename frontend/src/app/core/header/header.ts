@@ -19,6 +19,4 @@ export class Header {
     {text: "Estadisticas", route:"/stats"},
     {text: "Crear Jugador", route:"/create"}
   ];
-  
-
 }

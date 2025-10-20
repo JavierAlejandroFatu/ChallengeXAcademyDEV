@@ -1,0 +1,12 @@
+<section class="presentation">
+  <h1>Crea una cuenta</h1>
+
+  <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" class="subscribe-form">
+    <input formControlName="username" placeholder="Nombre de Usuario" />
+    <input formControlName="password" placeholder="Contraseña" type="password" />
+
+    <button type="submit" class="login-button" [disabled]="signUpForm.invalid">
+      Crear cuenta
+    </button>
+  </form>
+</section>
