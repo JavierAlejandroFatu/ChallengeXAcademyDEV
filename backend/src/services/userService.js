@@ -2,7 +2,7 @@ const userProvider = require('../providers/userProvider');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-const SECRET_KEY = 'claveSecretaQueSoloElServerConoce';
+const SECRET_KEY = require('../config/jwtconfig').SECRET_KEY;
 
 const register = async (username, password) => {
     const User = await userProvider.getUserByUsername(username);
@@ -32,18 +32,7 @@ const login = async (username, password) => {
     return { token };
 };
 
-const verifyToken = (token) => {
-    try {
-        const decoded = jwt.verify(token, SECRET_KEY);
-        return decoded;
-    } catch (error) {
-        throw new Error("Token inválido");
-        
-    }
-};
-
 module.exports = {
     register,
     login,
-    verifyToken
 };
