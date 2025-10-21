@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { PlayersServices } from '../../core/services/players-services';
 import { PlayerModel } from '../../core/model/player-item.model';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -16,7 +16,7 @@ export class Players implements OnInit {
   players: PlayerModel[] = [];
   filterForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private playerService: PlayersServices) {
+  constructor(private fb: FormBuilder, private playerService: PlayersServices, private cdRef: ChangeDetectorRef) {
     this.filterForm = this.fb.group({
       name: [''],
       club: [''],
@@ -44,6 +44,7 @@ export class Players implements OnInit {
       next: (data) => {
         console.log('Jugadores Recibidos:', data);
         this.players = data;
+        this.cdRef.detectChanges();
       },
       error: (err) => console.error('Error al obtener jugadores:', err)
     });

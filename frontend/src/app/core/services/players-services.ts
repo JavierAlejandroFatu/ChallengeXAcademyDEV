@@ -12,6 +12,11 @@ export class PlayersServices {
   constructor(private httpClient: HttpClient) {}
 
   getPlayers(filters?: {name?: string; club?: string; position?: string}) : Observable<PlayerModel[]> {
+    const token = localStorage.getItem('authToken');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
     let params = new HttpParams();
 
     if(filters){
@@ -20,12 +25,15 @@ export class PlayersServices {
       else if (filters.position) params = params.set('player_positions', filters.position);
     }
 
+    return this.httpClient.get<PlayerModel[]>(this.apiUrl, { params, headers });
+  }
+
+  getPlayerById(id: number): Observable<PlayerModel> {
     const token = localStorage.getItem('authToken');
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
 
-    return this.httpClient.get<PlayerModel[]>(this.apiUrl, { params, headers });
-
+    return this.httpClient.get<PlayerModel>(this.apiUrl + `/${id}`, { headers });
   }
 }
