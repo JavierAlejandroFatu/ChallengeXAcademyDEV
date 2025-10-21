@@ -23,7 +23,7 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
   - `player_positions`
   - `fifa_version`
 - Se definió el modelo `Player` con los campos más relevantes del dataset.  
-- Se manejan las consultas con Sequelize y se devuelven los resultados en formato JSON.   
+- Se manejan las consultas con Sequelize y se devuelven los resultados en formato JSON.
 
 #### Endpoints disponibles
 
@@ -46,6 +46,17 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 - Los formularios envían las credenciales al backend mediante el servicio UserServices.
 - El token devuelto se guarda en localStorage y se utiliza para acceder a /players.
 - Si el token no existe o es inválido, el frontend bloquea la visualización de los jugadores.
+- Se utiliza Chart.js para graficar un radar chart con las habilidades principales del jugador:
+  - `Dribbling`
+  - `Curve`
+  - `FK Accuracy`
+  - `Long Passing`
+  - `Ball Control`
+  - `Moves`
+- El gráfico se actualiza dinámicamente al seleccionar un jugador mediante su ID, mostrando tanto el radar chart como la información textual (nombre, club, país).
+- Se implementó un formulario reactivo para ingresar el ID del jugador y obtener las estadísticas.
+- Se utilizó `ChangeDetectorRef` de Angular para forzar la detección de cambios y asegurar que el radar chart y la información del jugador se actualicen correctamente al primer click.
+
 
 ---
 ### Autenticación y Seguridad (JWT + Passport)
