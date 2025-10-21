@@ -36,4 +36,13 @@ export class PlayersServices {
 
     return this.httpClient.get<PlayerModel>(this.apiUrl + `/${id}`, { headers });
   }
+
+  updatePlayer(id: number, playerData: Partial<PlayerModel>): Observable<PlayerModel> {
+    const token = localStorage.getItem('authToken');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+    
+    return this.httpClient.put<PlayerModel>(this.apiUrl + `/${id}`, playerData, { headers });
+  }
 }

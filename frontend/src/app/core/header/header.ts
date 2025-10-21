@@ -17,6 +17,7 @@ export class Header {
   menuItems: MenuItem[] = [
     {text: "Jugadores", route:"/players"},
     {text: "Estadisticas", route:"/stats"},
-    {text: "Crear Jugador", route:"/create"}
+    {text: "Crear Jugador", route:"/create"},
+    {text: "Editar Jugador", route:"/edit"}
   ];
 }
