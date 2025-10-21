@@ -40,12 +40,16 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 - Se implementó un **header** con navegación principal:
   - `[Home]`: botón que redirige a la página principal (Landing Page).  
   - `[Jugadores]`: redirige al listado `/players`.  
-  - `[Estadísticas]`: redirige a `/stats` (módulo planificado para visualización de datos).  
+  - `[Estadísticas]`: redirige a `/stats`.  
   - `[Crear jugador]`: opción planificada para `/create-player`.
+  - `[Editar Jugador]`: redirige a `/edit`.
 - Se desarrollaron los componentes Login y Sign Up con Reactive Forms.
 - Los formularios envían las credenciales al backend mediante el servicio UserServices.
 - El token devuelto se guarda en localStorage y se utiliza para acceder a /players.
 - Si el token no existe o es inválido, el frontend bloquea la visualización de los jugadores.
+
+#### Estadisticas
+En la ruta /stats
 - Se utiliza Chart.js para graficar un radar chart con las habilidades principales del jugador:
   - `Dribbling`
   - `Curve`
@@ -57,7 +61,16 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 - Se implementó un formulario reactivo para ingresar el ID del jugador y obtener las estadísticas.
 - Se utilizó `ChangeDetectorRef` de Angular para forzar la detección de cambios y asegurar que el radar chart y la información del jugador se actualicen correctamente al primer click.
 
-
+### Edición de jugadores
+En la ruta /edit
+- El formulario precarga los datos del jugador seleccionado y permite editar:
+  - Nombre (`long_name`)
+  - Posición (`player_positions`).
+  - Club (`club_name`).
+  - Nacionalidad (`nationality_name`).
+  - Overall y Skills (`overall`, `skill_dribbling`, `skill_curve`, `skill_fk_accuracy`, `skill_long_passing`, `skill_ball_control`, `skill_moves`).
+- Al enviar el formulario se hace un PUT al backend para actualizar la información del jugador.
+  
 ---
 ### Autenticación y Seguridad (JWT + Passport)
 
