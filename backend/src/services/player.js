@@ -25,6 +25,9 @@ const getFirstPlayers = async () => {
 const updatePlayer = async (id , player) => {
     return await playerProvider.updatePlayer(id , player);
 };
+const createPlayer = async (playerData) => {
+    return await playerProvider.createPlayer(playerData);
+};
 
 module.exports = {
     getPlayerByName,
@@ -33,4 +36,6 @@ module.exports = {
     getPlayerByFifaVersion,
     getFirstPlayers, 
     getPlayerById, 
-    updatePlayer};
+    updatePlayer,
+    createPlayer
+};

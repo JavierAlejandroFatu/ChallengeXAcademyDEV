@@ -92,6 +92,28 @@ router.put('/:id', authenticateToken ,async (req, res) => {
     }    
 });
 
+router.post('/', authenticateToken, async (req, res) => {
+    try {
+        const {
+            long_name,
+            player_positions,
+            overall,
+            potential,
+            age
+        } = req.body;
+
+        if (!long_name || !player_positions || !overall || !potential || !age) {
+            return res.status(400).json({ message: 'Faltan campos obligatorios' });
+        }
+
+        const newPlayer = await playerService.createPlayer(req.body);
+        res.status(201).json(newPlayer);
+    } catch (error) {
+        console.error('Error al crear jugador:', error);
+        res.status(500).json({ message: error.message });
+    }
+});
+
 module.exports = router;
 
 

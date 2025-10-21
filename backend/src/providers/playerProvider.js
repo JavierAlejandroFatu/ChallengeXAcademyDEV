@@ -45,7 +45,7 @@ const getFirstPlayers = async () => {
         const BuscarPlayers = await Player.findAll({limit: 10});
         return BuscarPlayers;
     } catch (error) {
-        
+        throw error;
     }
 };
 
@@ -71,6 +71,15 @@ const updatePlayer = async (playerId, player) => {
     }
 };
 
+const createPlayer = async (playerData) => {
+    try {
+        const newPlayer = await Player.create(playerData);
+        return newPlayer;
+    } catch (error) {
+        throw error;
+    }
+};
+
 module.exports = {
     getPlayerById, 
     getPlayersByLongName, 
@@ -78,5 +87,6 @@ module.exports = {
     getPlayerByPosition,
     getPlayerByFifaVersion,
     updatePlayer,
-    getFirstPlayers
+    getFirstPlayers,
+    createPlayer
 };

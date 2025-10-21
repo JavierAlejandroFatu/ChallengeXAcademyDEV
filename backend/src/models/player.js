@@ -3,9 +3,9 @@ const { sequelize } = require('../config/dbConfig');
 
 const Player = sequelize.define("players",{
     id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-    fifa_version: { type: DataTypes.STRING, allowNull: false },
-    fifa_update: { type: DataTypes.STRING, allowNull: false },
-    player_face_url: { type: DataTypes.STRING, allowNull: false },
+    fifa_version: { type: DataTypes.STRING },
+    fifa_update: { type: DataTypes.STRING },
+    player_face_url: { type: DataTypes.STRING },
     long_name: { type: DataTypes.STRING, allowNull: false },
     player_positions: { type: DataTypes.STRING, allowNull: false },
     club_name: { type: DataTypes.STRING },
