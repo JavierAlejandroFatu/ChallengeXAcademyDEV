@@ -3,9 +3,9 @@ const { sequelize } = require('../config/dbConfig');
 
 const Player = sequelize.define("players",{
     id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-    fifa_version: { type: DataTypes.STRING },
-    fifa_update: { type: DataTypes.STRING },
-    player_face_url: { type: DataTypes.STRING },
+    fifa_version: { type: DataTypes.STRING, defaultValue: '24'},
+    fifa_update: { type: DataTypes.STRING, defaultValue: '01'},
+    player_face_url: { type: DataTypes.STRING, defaultValue: 'https:e7.pngegg.com/pngimages/722/101/png-clipart-computer-icons-user-profile-circle-abstract-miscellaneous-rim.png' },
     long_name: { type: DataTypes.STRING, allowNull: false },
     player_positions: { type: DataTypes.STRING, allowNull: false },
     club_name: { type: DataTypes.STRING },
