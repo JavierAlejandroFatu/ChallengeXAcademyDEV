@@ -42,4 +42,34 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
   - `[Jugadores]`: redirige al listado `/players`.  
   - `[Estadísticas]`: redirige a `/stats` (módulo planificado para visualización de datos).  
   - `[Crear jugador]`: opción planificada para `/create-player`.
+- Se desarrollaron los componentes Login y Sign Up con Reactive Forms.
+- Los formularios envían las credenciales al backend mediante el servicio UserServices.
+- El token devuelto se guarda en localStorage y se utiliza para acceder a /players.
+- Si el token no existe o es inválido, el frontend bloquea la visualización de los jugadores.
+
+---
+### Autenticación y Seguridad (JWT + Passport)
+
+- Se implementó autenticación basada en JWT (JSON Web Token) para proteger los endpoints del backend.
+- Solo los usuarios autenticados pueden acceder a los recursos como /players.
+- Se creó el modelo User con los campos:
+  - `[id]`
+  - `[username]`
+  - `[password` (encriptada con bcrypt)
+- Se añadió la capa completa de autenticación en el backend:
+  - `[userProvider]`: manejo de consultas a la tabla users.
+  - `[userService]`: lógica de registro, login y validación de token.
+  - `[userRoute]`: define las rutas /users/register y /users/login.
+  - `[userMiddleware]`: valida el token JWT en cada petición protegida.
+  - `[passport.js`: configuración base para estrategias de autenticación.
+
+#### Flujo de autenticación
+1. El usuario se registra enviando username y password a /users/register.
+2. La contraseña se encripta con bcrypt antes de guardarse en MySQL.
+3. Al iniciar sesión (/users/login), se valida la contraseña y se genera un JWT con duración de 1 hora.
+4. El frontend almacena el token en localStorage y lo envía en el header Authorization al consultar /players.
+
+#### Middleware authenticateToken
+- Intercepta todas las solicitudes al backend que requieren autenticación.
+- Verifica el token enviado por el cliente y, si es válido, permite continuar con la ejecución del endpoint.
 ---
