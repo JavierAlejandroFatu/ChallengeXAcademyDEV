@@ -3,7 +3,7 @@ const {Player} = require('../models');
 
 const getPlayersByLongName = async (long_name) => {
     try {
-        const BuscarPlayer = await Player.findAll({where: {long_name}});
+        const BuscarPlayer = await Player.findAll({where: {long_name: {[Op.like]: `%${long_name}%`}}});
         return BuscarPlayer;
     } catch (error) {
         console.log('Error in getPlayersByLongName:', error);
@@ -13,7 +13,7 @@ const getPlayersByLongName = async (long_name) => {
 
 const getPlayerByClubName = async (club_name) => {
     try {
-        const BuscarPlayerClub = await Player.findAll({where: {club_name}});
+        const BuscarPlayerClub = await Player.findAll({where: {club_name: {[Op.like]: `%${club_name}%`}}});
         return BuscarPlayerClub;
     } catch (error) {
         console.log('Error in getPlayerByClubName:', error);
@@ -33,7 +33,7 @@ const getPlayerByPosition = async (player_positions) => {
 
 const getPlayerByFifaVersion = async (fifa_version) => {
     try {
-        const BuscarPlayersFifaVersion = await Player.findAll({where: {[Op.or]:fifa_version}});
+        const BuscarPlayersFifaVersion = await Player.findAll({where: {fifa_version}});
         return BuscarPlayersFifaVersion;
     } catch (error) {
         throw error;
