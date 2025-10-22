@@ -41,7 +41,7 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
   - `[Home]`: botón que redirige a la página principal (Landing Page).  
   - `[Jugadores]`: redirige al listado `/players`.  
   - `[Estadísticas]`: redirige a `/stats`.  
-  - `[Crear jugador]`: opción planificada para `/create-player`.
+  - `[Crear jugador]`: redirige a `/create`.
   - `[Editar Jugador]`: redirige a `/edit`.
 - Se desarrollaron los componentes Login y Sign Up con Reactive Forms.
 - Los formularios envían las credenciales al backend mediante el servicio UserServices.
@@ -49,7 +49,7 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 - Si el token no existe o es inválido, el frontend bloquea la visualización de los jugadores.
 
 #### Estadisticas
-En la ruta /stats
+En la ruta `/stats`
 - Se utiliza Chart.js para graficar un radar chart con las habilidades principales del jugador:
   - `Dribbling`
   - `Curve`
@@ -61,8 +61,32 @@ En la ruta /stats
 - Se implementó un formulario reactivo para ingresar el ID del jugador y obtener las estadísticas.
 - Se utilizó `ChangeDetectorRef` de Angular para forzar la detección de cambios y asegurar que el radar chart y la información del jugador se actualicen correctamente al primer click.
 
-### Edición de jugadores
-En la ruta /edit
+#### Creación de jugadores
+En la ruta `/create`
+- Permite crear un nuevo jugador en la base de datos.
+- El formulario del frontend envía los datos al backend usando el servicio `PlayersServices.createPlayer`.
+- Campos prncipales
+| Campo | Descripción | Obligatorio |
+|-------|------------|-------------|
+| `long_name` | Nombre completo del jugador | Sí |
+| `player_positions` | Posición(es) del jugador | Sí |
+| `club_name` | Club del jugador | No |
+| `nationality_name` | Nacionalidad del jugador | No |
+| `overall` | Overall del jugador | Sí |
+| `potential` | Potencial del jugador | Sí |
+| `age` | Edad del jugador | Sí |
+| `height_cm` | Altura en centímetros | No |
+| `weight_kg` | Peso en kilogramos | No |
+| `skill_dribbling` | Habilidad dribbling | No |
+| `skill_curve` | Habilidad curve | No |
+| `skill_fk_accuracy` | Habilidad free kick accuracy | No |
+| `skill_long_passing` | Habilidad long passing | No |
+| `skill_ball_control` | Habilidad ball control | No |
+| `skill_moves` | Habilidad skill moves | No |
+
+#### Edición de jugadores
+En la ruta `/edit`
+- Envia los datos al backend usando el servicio `PlayersServices.updatePlayer.
 - El formulario precarga los datos del jugador seleccionado y permite editar:
   - Nombre (`long_name`)
   - Posición (`player_positions`).
