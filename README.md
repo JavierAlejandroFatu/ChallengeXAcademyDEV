@@ -66,6 +66,7 @@ En la ruta `/create`
 - Permite crear un nuevo jugador en la base de datos.
 - El formulario del frontend envía los datos al backend usando el servicio `PlayersServices.createPlayer`.
 - Campos prncipales
+
 | Campo | Descripción | Obligatorio |
 |-------|------------|-------------|
 | `long_name` | Nombre completo del jugador | Sí |
