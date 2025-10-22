@@ -1,4 +1,5 @@
 const express = require('express');
+const { Parser } = require('json2csv');
 const axios = require('axios');
 const router = express.Router();
 const playerService = require('../services/player');
@@ -110,6 +111,54 @@ router.post('/', authenticateToken, async (req, res) => {
         res.status(201).json(newPlayer);
     } catch (error) {
         console.error('Error al crear jugador:', error);
+        res.status(500).json({ message: error.message });
+    }
+});
+
+router.get('/export/csv', authenticateToken, async (req, res) => {
+    try {
+        const { long_name, club_name, player_positions, fifa_version } = req.query;
+
+        let players = [];
+
+        if (long_name) {
+            players = await playerService.getPlayerByName(long_name);
+        } else if (player_positions) {
+            players = await playerService.getPlayerByPosition(player_positions);
+        } else if (club_name) {
+            players = await playerService.getPlayerByClubName(club_name);
+        } else if (fifa_version) {
+            players = await playerService.getPlayerByFifaVersion(fifa_version);
+        } else {
+            players = await playerService.getFirstPlayers();
+        }
+
+        const fields = [
+            'long_name',
+            'player_positions', 
+            'club_name',
+            'nationality_name',
+            'overall',
+            'potential',
+            'age',
+            'skill_dribbling',
+            'skill_curve',
+            'skill_fk_accuracy',
+            'skill_long_passing',
+            'skill_ball_control',
+            'skill_moves'
+        ];
+        
+        const parser = new Parser({ fields });
+        const csv = parser.parse(players);
+        
+        res.setHeader('Content-Type', 'text/csv');
+        res.setHeader('Content-Disposition', `attachment; filename=players_${Date.now()}.csv`);
+        
+        res.status(200).send(csv);
+        
+    } catch (error) {
+        console.log('Error in GET /players/export/csv:', error);
         res.status(500).json({ message: error.message });
     }
 });

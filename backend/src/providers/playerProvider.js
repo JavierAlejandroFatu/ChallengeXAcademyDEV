@@ -80,6 +80,32 @@ const createPlayer = async (playerData) => {
     }
 };
 
+const getPlayersWithFilters = async (filters = {}) => {
+    try {
+        const { long_name, club_name, player_positions, fifa_version } = filters;
+        const whereClause = {};
+        
+        if (long_name) {
+            whereClause.long_name = { [Op.like]: `%${long_name}%` };
+        }
+        if (club_name) {
+            whereClause.club_name = { [Op.like]: `%${club_name}%` };
+        }
+        if (player_positions) {
+            whereClause.player_positions = player_positions;
+        }
+        if (fifa_version) {
+            whereClause.fifa_version = fifa_version;
+        }
+        
+        const players = await Player.findAll({ where: whereClause });
+        return players;
+    } catch (error) {
+        console.log('Error in getPlayersWithFilters:', error);
+        throw error;
+    }
+};
+
 module.exports = {
     getPlayerById, 
     getPlayersByLongName, 
@@ -88,5 +114,6 @@ module.exports = {
     getPlayerByFifaVersion,
     updatePlayer,
     getFirstPlayers,
+    getPlayersWithFilters,
     createPlayer
 };
