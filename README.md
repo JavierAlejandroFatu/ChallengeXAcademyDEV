@@ -32,10 +32,15 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 | **GET** | `/players?queryParams` | Devuelve un listado de jugadores con posibilidad de filtrar por `long_name`, `club_name`, `player_positions` o `fifa_version`. |
 | **GET** | `/players/:id` | Devuelve los datos de un jugador específico por su ID, incluyendo sus estadísticas y skills. |
 | **PUT** | `/players/:id` | Permite editar la información de un jugador (nombre, posición, club, nacionalidad y skills). |
-
+|**Post** | `/players/:id` | Permite crear un jugador|
+| **GET** | `/players/export/csv` | Exporta listado de jugadores filtrado en formato CSV |
+| **POST** | `/users/register` | Registra un nuevo usuario | 
+| **POST** | `/users/login` | Inicia sesión y devuelve token JWT | 
+| **GET** | `/players/proxy-image` | Proxy para imágenes de jugadores | 
+ 
 ---
 
-### Frontend
+## Frontend
 - Se creó una **Landing Page** con un diseño simple y funcional, que introduce la aplicación y permite iniciar sesión.  
 - Se implementó un **header** con navegación principal:
   - `[Home]`: botón que redirige a la página principal (Landing Page).  
@@ -47,6 +52,35 @@ API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y
 - Los formularios envían las credenciales al backend mediante el servicio UserServices.
 - El token devuelto se guarda en localStorage y se utiliza para acceder a /players.
 - Si el token no existe o es inválido, el frontend bloquea la visualización de los jugadores.
+
+### Exportación CSV
+
+#### Características de la Exportación
+
+- **Formato estándar** CSV compatible con Excel, Google Sheets, etc.
+- **Filtros aplicados** igual que en el listado visual
+- **Timestamp en nombre** para evitar sobrescritura
+- **Descarga automática** en el navegador
+- **Datos completos** con todas las estadísticas
+
+#### Campos Incluidos en el CSV
+
+| Campo | Descripción | Ejemplo |
+|-------|-------------|---------|
+| `long_name` | Nombre completo del jugador | "Lionel Andrés Messi Cuccittini" |
+| `player_positions` | Posiciones que puede jugar | "CF" |
+| `club_name` | Club actual | "FC Barcelona" |
+| `nationality_name` | Nacionalidad | "Argentina" |
+| `overall` | Puntuación general | 93 |
+| `potential` | Potencial máximo | 95 |
+| `age` | Edad del jugador | 27 |
+| `skill_dribbling` | Habilidad de regate | 96 |
+| `skill_curve` | Habilidad de curvas | 89 |
+| `skill_fk_accuracy` | Precisión en tiros libres | 90 |
+| `skill_long_passing` | Pases largos | 76 |
+| `skill_ball_control` | Control del balón | 96 |
+| `skill_moves` | Estrellas de habilidades | 4 |
+
 
 #### Estadisticas
 En la ruta `/stats`
@@ -122,3 +156,31 @@ En la ruta `/edit`
 - Intercepta todas las solicitudes al backend que requieren autenticación.
 - Verifica el token enviado por el cliente y, si es válido, permite continuar con la ejecución del endpoint.
 ---
+
+# Exportación CSV
+
+## Características de la Exportación
+
+- **Formato estándar** CSV compatible con Excel, Google Sheets, etc.
+- **Filtros aplicados** igual que en el listado visual
+- **Timestamp en nombre** para evitar sobrescritura
+- **Descarga automática** en el navegador
+- **Datos completos** con todas las estadísticas
+
+## Campos Incluidos en el CSV
+
+| Campo | Descripción | Ejemplo |
+|-------|-------------|---------|
+| `long_name` | Nombre completo del jugador | "Lionel Andrés Messi Cuccittini" |
+| `player_positions` | Posiciones que puede jugar | "CF" |
+| `club_name` | Club actual | "FC Barcelona" |
+| `nationality_name` | Nacionalidad | "Argentina" |
+| `overall` | Puntuación general | 93 |
+| `potential` | Potencial máximo | 95 |
+| `age` | Edad del jugador | 27 |
+| `skill_dribbling` | Habilidad de regate | 96 |
+| `skill_curve` | Habilidad de curvas | 89 |
+| `skill_fk_accuracy` | Precisión en tiros libres | 90 |
+| `skill_long_passing` | Pases largos | 76 |
+| `skill_ball_control` | Control del balón | 96 |
+| `skill_moves` | Estrellas de habilidades | 4 |
