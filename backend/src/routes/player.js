@@ -4,6 +4,8 @@ const axios = require('axios');
 const router = express.Router();
 const playerService = require('../services/player');
 const authenticateToken = require('../middleware/userMiddleware');
+const { validationResult } = require('express-validator');
+const { createPlayerValidation, updatePlayerValidation } = require('../validators/playerValidators');
 
 
 router.get('/proxy-image', async (req, res) => {
@@ -57,7 +59,9 @@ router.get('/:id', authenticateToken ,async (req, res) => {
     }
 });
 
-router.put('/:id', authenticateToken ,async (req, res) => {
+router.put('/:id', authenticateToken, updatePlayerValidation, async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
     const { id } = req.params;
     const {
         long_name,
@@ -93,20 +97,11 @@ router.put('/:id', authenticateToken ,async (req, res) => {
     }    
 });
 
-router.post('/', authenticateToken, async (req, res) => {
+router.post('/', authenticateToken, createPlayerValidation, async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
+
     try {
-        const {
-            long_name,
-            player_positions,
-            overall,
-            potential,
-            age
-        } = req.body;
-
-        if (!long_name || !player_positions || !overall || !potential || !age) {
-            return res.status(400).json({ message: 'Faltan campos obligatorios' });
-        }
-
         const newPlayer = await playerService.createPlayer(req.body);
         res.status(201).json(newPlayer);
     } catch (error) {
@@ -164,5 +159,3 @@ router.get('/export/csv', authenticateToken, async (req, res) => {
 });
 
 module.exports = router;
-
-
