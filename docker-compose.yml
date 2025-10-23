@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: fifa_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fifa_local
+      MYSQL_USER: fifauser
+      MYSQL_PASSWORD: fifapass
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db/fifa_male_players.sql:/docker-entrypoint-initdb.d/fifa_male_players.sql:ro
+      - ./db/users.sql:/docker-entrypoint-initdb.d/users.sql:ro
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

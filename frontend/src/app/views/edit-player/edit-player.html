@@ -1,0 +1,18 @@
+<form class="playerForm" [formGroup]="playerForm" (ngSubmit)="onSubmit()">
+  <input type="number" formControlName="id" placeholder="ID del Jugador">
+  <button type="button" (click)="loadPlayerById()">Cargar Jugador</button>
+
+  <input type="text" formControlName="long_name" placeholder="Nombre">
+  <input type="text" formControlName="player_positions" placeholder="Posición">
+  <input type="text" formControlName="club_name" placeholder="Club">
+  <input type="text" formControlName="nationality_name" placeholder="Nacionalidad">
+  <input type="number" formControlName="overall" placeholder="Overall">
+  <input type="number" formControlName="skill_dribbling" placeholder="Dribbling">
+  <input type="number" formControlName="skill_curve" placeholder="Curve">
+  <input type="number" formControlName="skill_fk_accuracy" placeholder="Free Kick Accuracy">
+  <input type="number" formControlName="skill_long_passing" placeholder="Long Passing">
+  <input type="number" formControlName="skill_ball_control" placeholder="Ball Control">
+  <input type="number" formControlName="skill_moves" placeholder="Skill Moves">
+
+  <button type="submit" class="save-button">Guardar Cambios</button>
+</form>

@@ -1,0 +1,20 @@
+<form class="playerForm" [formGroup]="PlayerId">
+    <input type="number" formControlName="id" placeholder="Id Jugador">
+    <button type="button" (click)="loadPlayerById()">Obtener Estadísticas</button>
+    <button type="button" (click)="clearFilters()">Limpiar</button>
+</form>
+
+<div class="stats-container">
+    <div class="playerData" *ngIf="player">
+        <h2>Estadísticas de {{ player.long_name }}</h2>
+         <img [src]="'http://localhost:8080/players/proxy-image?url=' + player.player_face_url" 
+           alt="{{player.long_name}}" class="player-image">
+        <p>Club: {{player.club_name}}</p>
+        <p>Pais: {{player.nationality_name}}</p>
+    </div>
+
+    <div class="chart-container">
+         <canvas id="myChart"></canvas>
+    </div>
+   
+</div>
