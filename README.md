@@ -208,3 +208,33 @@ Se puede probar la API utilizando Postman.
 3. **Autorización con JWT**:
 
    - Para rutas protegidas, establecer el header `Authorization` como `Bearer <tu_token>` usando el token devuelto desde `/users/login`.
+---
+
+## Imágenes de la aplicación
+
+A continuación se muestran capturas de las principales secciones de la aplicación en funcionamiento:
+
+### Landing Page
+![Landing Page](docs/screenshots/LandingPage.png)
+
+### Listado de Jugadores
+![Jugadores](docs/screenshots/Jugadores.png)
+
+### Estadísticas
+![Estadísticas](docs/screenshots/Estadisticas.png)
+
+### Crear Jugador
+![Crear Jugador](docs/screenshots/CrearJugador.png)
+
+### Jugador Creado
+![Jugador Creado](docs/screenshots/JugadorCreado.png)
+
+### Estadísticas del Jugador Creado
+![Estadísticas del Jugador Creado](docs/screenshots/EstadisticasCreado.png)
+
+### Mi Jugador
+![Mi Jugador](docs/screenshots/MiJugador.png)
+
+---
+
+
