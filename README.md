@@ -3,6 +3,32 @@
 API desarrollada con **Node.js**, **Express** y **Sequelize** para la gestión y consulta de jugadores del dataset FIFA.
 
 ---
+## Ejecutar aplicación
+Para ejecutar la aplicacion siga los siguientes pasos:
+
+1. **Inicie la base de datos utilizando Docker Compose**
+    
+   ```bash
+   docker compose up -d db
+   
+2. **Inicie el backend**
+   
+   ```bash
+   cd backend/src
+   node app.js
+   
+  El backend se ejecuta en el puerto 8080
+  
+3. **Abra una nueva terminal e inicie el frontend**
+
+   ```bash
+   cd ../../frontend
+   ng serve
+   
+  El frontend se ejecuta en http://localhost:4200.
+
+Asegurese de tener Node.js, Angular CLI y Docker instalados.
+---
 
 ## Configuración técnica
 
@@ -99,7 +125,7 @@ En la ruta `/stats`
 En la ruta `/create`
 - Permite crear un nuevo jugador en la base de datos.
 - El formulario del frontend envía los datos al backend usando el servicio `PlayersServices.createPlayer`.
-- Campos prncipales
+- Campos principales
 
 | Campo | Descripción | Obligatorio |
 |-------|------------|-------------|
@@ -156,31 +182,29 @@ En la ruta `/edit`
 - Intercepta todas las solicitudes al backend que requieren autenticación.
 - Verifica el token enviado por el cliente y, si es válido, permite continuar con la ejecución del endpoint.
 ---
+## Pruebas de la API (Postman)
 
-# Exportación CSV
+Se puede probar la API utilizando Postman.
 
-## Características de la Exportación
+1. **Importar la colección**:
 
-- **Formato estándar** CSV compatible con Excel, Google Sheets, etc.
-- **Filtros aplicados** igual que en el listado visual
-- **Timestamp en nombre** para evitar sobrescritura
-- **Descarga automática** en el navegador
-- **Datos completos** con todas las estadísticas
+   - La colección de Postman se encuentra incluida en el repositorio en:  
+     ```
+     /docs/ChallengeXAcademy_API.postman_collection.json
+     ```
+   - Importar este archivo en Postman.
 
-## Campos Incluidos en el CSV
+2. **Realizar solicitudes**:
 
-| Campo | Descripción | Ejemplo |
-|-------|-------------|---------|
-| `long_name` | Nombre completo del jugador | "Lionel Andrés Messi Cuccittini" |
-| `player_positions` | Posiciones que puede jugar | "CF" |
-| `club_name` | Club actual | "FC Barcelona" |
-| `nationality_name` | Nacionalidad | "Argentina" |
-| `overall` | Puntuación general | 93 |
-| `potential` | Potencial máximo | 95 |
-| `age` | Edad del jugador | 27 |
-| `skill_dribbling` | Habilidad de regate | 96 |
-| `skill_curve` | Habilidad de curvas | 89 |
-| `skill_fk_accuracy` | Precisión en tiros libres | 90 |
-| `skill_long_passing` | Pases largos | 76 |
-| `skill_ball_control` | Control del balón | 96 |
-| `skill_moves` | Estrellas de habilidades | 4 |
+   - Levantar el backend y la base de datos como se indicó anteriormente.
+   - Utilizar la colección importada para probar todos los endpoints disponibles:
+     - `/players`  
+     - `/players/:id`  
+     - `/players/export/csv`  
+     - `/users/register`  
+     - `/users/login`  
+     - `/players/proxy-image`  
+
+3. **Autorización con JWT**:
+
+   - Para rutas protegidas, establecer el header `Authorization` como `Bearer <tu_token>` usando el token devuelto desde `/users/login`.
