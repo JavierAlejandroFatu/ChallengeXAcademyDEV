@@ -190,7 +190,7 @@ Se puede probar la API utilizando Postman.
 
    - La colección de Postman se encuentra incluida en el repositorio en:  
      ```
-     /docs/ChallengeXAcademy_API.postman_collection.json
+     /docs/ChallengeXAcademy.postman_collection.json
      ```
    - Importar este archivo en Postman.
 
